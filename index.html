@@ -46,15 +46,38 @@
                     </div>
                 </div>
 
-                <div class="controls-group">
-                    <label for="quality-select">Compression Quality</label>
-                    <div class="select-wrapper">
-                        <select id="quality-select">
-                            <option value="high">High (Larger file size)</option>
-                            <option value="medium" selected>Medium (Recommended balance)</option>
-                            <option value="low">Low (Smallest file size)</option>
-                        </select>
-                        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <div class="settings-grid">
+                    <div class="setting-item">
+                        <label>Compression Quality</label>
+                        <div class="quality-grid">
+                            <div class="q-option selected" data-quality="medium">
+                                <strong>Medium</strong>
+                                <span>Balanced quality & size</span>
+                            </div>
+                            <div class="q-option" data-quality="high">
+                                <strong>High</strong>
+                                <span>Sharper, slower process</span>
+                            </div>
+                            <div class="q-option" data-quality="low">
+                                <strong>Low</strong>
+                                <span>Smallest file size</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="setting-item">
+                        <label>Resolution Scale (<span id="scale-value">100%</span>)</label>
+                        <div class="slider-container">
+                            <input type="range" id="scale-slider" min="0.1" max="1" step="0.1" value="1">
+                        </div>
+                    </div>
+
+                    <div class="setting-item checkbox-item">
+                        <label class="custom-checkbox-label">
+                            <input type="checkbox" id="mute-audio">
+                            <span class="checkbox-box"></span>
+                            Remove Audio Track
+                        </label>
                     </div>
                 </div>
 
@@ -75,7 +98,10 @@
                     <div class="progress-fill" id="progress-fill"></div>
                 </div>
                 
-                <div class="processing-status" id="proc-status">Preparing...</div>
+                <div class="processing-stats">
+                    <span id="ffmpeg-status">Initializing FFmpeg...</span>
+                    <span id="frame-count"></span>
+                </div>
             </div>
 
             <!-- Step 4: Result -->
