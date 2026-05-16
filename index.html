@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotato Clone | Video Compressor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FFmpeg.wasm UMD -->
+    <script src="lib/ffmpeg.js"></script>
+    <script src="lib/ffmpeg-util.js"></script>
+</head>
+<body>
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Video Compressor</h1>
+            <p>Free, Private, Fast.</p>
+        </header>
+
+        <div class="card">
+            <!-- Step 1: Upload -->
+            <div id="step-upload" class="step-container active">
+                <div class="dropzone" id="drop-zone">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Drop a video here</h2>
+                    <p>or click to select a file</p>
+                    <input type="file" id="file-input" accept="video/*" hidden>
+                </div>
+            </div>
+
+            <!-- Step 2: Settings -->
+            <div id="step-settings" class="step-container">
+                <div class="file-card">
+                    <div class="file-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>
+                    </div>
+                    <div class="file-details">
+                        <h3 id="setting-file-name">video.mp4</h3>
+                        <span id="setting-file-size">10.5 MB</span>
+                    </div>
+                </div>
+
+                <div class="controls-group">
+                    <label for="quality-select">Compression Quality</label>
+                    <div class="select-wrapper">
+                        <select id="quality-select">
+                            <option value="high">High (Larger file size)</option>
+                            <option value="medium" selected>Medium (Recommended balance)</option>
+                            <option value="low">Low (Smallest file size)</option>
+                        </select>
+                        <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="btn-cancel" class="btn btn-secondary">Cancel</button>
+                    <button id="btn-start" class="btn btn-primary">Compress Video</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Processing -->
+            <div id="step-processing" class="step-container">
+                <div class="processing-header">
+                    <h3 id="proc-file-name">video.mp4</h3>
+                    <span id="proc-percentage">0%</span>
+                </div>
+                
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                
+                <div class="processing-status" id="proc-status">Preparing...</div>
+            </div>
+
+            <!-- Step 4: Result -->
+            <div id="step-result" class="step-container">
+                <div class="success-banner">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <h2>Done!</h2>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat">
+                        <span class="stat-label">Original</span>
+                        <span class="stat-value" id="res-old-size">10.5 MB</span>
+                    </div>
+                    <div class="stat-divider">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Compressed</span>
+                        <span class="stat-value" id="res-new-size">2.1 MB</span>
+                    </div>
+                    <div class="stat highlight">
+                        <span class="stat-label">Saved</span>
+                        <span class="stat-value" id="res-saved">80%</span>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="btn-compress-another" class="btn btn-secondary">Compress Another</button>
+                    <a id="btn-download" class="btn btn-primary">Download File</a>
+                </div>
+            </div>
+        </div>
+        
+        <p class="footer-note">Powered by FFmpeg.wasm • Processed entirely on your device</p>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
